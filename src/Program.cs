@@ -23,7 +23,7 @@ class Program
             {
                 if (GetExecutablePath(command, out var path))
                 {
-                    using var process = Process.Start(path, components.Length > 1 ? components[1] : string.Empty);
+                    using var process = Process.Start(Path.GetFileNameWithoutExtension(path), components.Length > 1 ? components[1] : string.Empty);
                     process.WaitForExit();
                     continue;
                 }
