@@ -1,11 +1,11 @@
 using CodeCrafters.Shell.src;
+using System.Diagnostics;
 
 class Program
 {
     private static readonly HashSet<string> CommandRegistry = ["echo", "type", "exit"];
     static void Main()
     {
-        // TODO: Uncomment the code below to pass the first stage
         while (true)
         {
             Console.Write("$ ");
@@ -21,6 +21,13 @@ class Program
             var command = components[0].ToLower();
             if (!CommandRegistry.Contains(command))
             {
+                if (GetExecutablePath(command, out var path))
+                {
+                    using var process = Process.Start(path, components.Length > 1 ? components[1] : string.Empty);
+                    process.WaitForExit();
+                    continue;
+                }
+
                 Console.WriteLine($"{input}: command not found");
                 continue;
             }
@@ -53,6 +60,18 @@ class Program
             return;
         }
 
+
+        if (GetExecutablePath(commandInQuestion, out var filePath))
+        {
+            Console.WriteLine($"{commandInQuestion} is {filePath}");
+            return;
+        }
+
+        Console.WriteLine($"{commandInQuestion}: not found");
+    }
+
+    static bool GetExecutablePath(string executable, out string filePath)
+    {
         var envVars = Environment.GetEnvironmentVariables();
         var pathKey = OperatingSystem.IsWindows() ? "Path" : "PATH";
         var separator = OperatingSystem.IsWindows() ? ';' : ':';
@@ -64,9 +83,9 @@ class Program
             {
                 continue;
             }
-            var files = Directory.GetFiles(actualPath, $"{commandInQuestion}", new EnumerationOptions { MaxRecursionDepth = 0 });
-            var filePath = files.FirstOrDefault(x => commandInQuestion == Path.GetFileNameWithoutExtension(x));
-            if (filePath is null)
+            var files = Directory.GetFiles(actualPath, "*", new EnumerationOptions { MaxRecursionDepth = 0 });
+            filePath = files.FirstOrDefault(x => executable == Path.GetFileNameWithoutExtension(x)) ?? string.Empty;
+            if (string.IsNullOrEmpty(filePath))
             {
                 continue;
             }
@@ -75,11 +94,10 @@ class Program
             {
                 continue;
             }
-            Console.WriteLine($"{commandInQuestion} is {filePath}");
-            return;
+            return true;
         }
 
-
-        Console.WriteLine($"{commandInQuestion}: not found");
+        filePath = string.Empty;
+        return false;
     }
 }
