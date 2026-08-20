@@ -21,14 +21,7 @@ class Program
             var command = components[0].ToLower();
             if (!CommandRegistry.Contains(command))
             {
-                if (GetExecutablePath(command, out var path))
-                {
-                    using var process = Process.Start(Path.GetFileNameWithoutExtension(path), components.Length > 1 ? components[1] : string.Empty);
-                    process.WaitForExit();
-                    continue;
-                }
-
-                Console.WriteLine($"{input}: command not found");
+                HandleNonBuiltinCommand(input, components, command);
                 continue;
             }
 
@@ -45,6 +38,17 @@ class Program
                 break;
             }
         }
+    }
+
+    private static void HandleNonBuiltinCommand(string input, string[] components, string command)
+    {
+        if (!GetExecutablePath(command, out var path))
+        {
+            Console.WriteLine($"{input}: command not found");
+        }
+
+        using var process = Process.Start(Path.GetFileNameWithoutExtension(path), components.Length > 1 ? components[1] : string.Empty);
+        process.WaitForExit();
     }
 
     static void HandleEcho(string input)
