@@ -1,3 +1,5 @@
+using CodeCrafters.Shell.src;
+
 class Program
 {
     private static readonly HashSet<string> CommandRegistry = ["echo", "type", "exit"];
@@ -48,10 +50,32 @@ class Program
         if (CommandRegistry.Contains(commandInQuestion))
         {
             Console.WriteLine($"{commandInQuestion} is a shell builtin");
+            return;
         }
-        else
+
+        var paths = (Environment.GetEnvironmentVariables()["Path"] as string)?.Split(';') ?? [];
+        foreach (var path in paths)
         {
-            Console.WriteLine($"{commandInQuestion}: not found");
+            var actualPath = Environment.ExpandEnvironmentVariables(path);
+            if (!Directory.Exists(path))
+            {
+                continue;
+            }
+            var filePath = Directory.GetFiles(actualPath, $"{commandInQuestion}.*", new EnumerationOptions { MaxRecursionDepth = 0 }).FirstOrDefault();
+            if (filePath is null)
+            {
+                continue;
+            }
+
+            if (!ExecutableCheck.CheckIsExecutable(filePath))
+            {
+                continue;
+            }
+            Console.WriteLine($"{commandInQuestion} is {filePath}");
+            return;
         }
+
+
+        Console.WriteLine($"{commandInQuestion}: not found");
     }
 }
