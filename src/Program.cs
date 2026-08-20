@@ -14,7 +14,7 @@ class Program
                 continue;
             }
             command = command.ToLower();
-            if (command == "q")
+            if (command == "exit")
             {
                 break;
             }
