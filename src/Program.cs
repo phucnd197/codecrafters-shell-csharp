@@ -97,7 +97,14 @@ class Program
 
     static void HandleChangeDirectory(string path)
     {
-        CurrentWorkingDirectory = path;
+        if (Directory.Exists(path))
+        {
+            CurrentWorkingDirectory = path;
+        }
+        else
+        {
+            Console.WriteLine($"{path}: No such file or directory");
+        }
     }
 
 
