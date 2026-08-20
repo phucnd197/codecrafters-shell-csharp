@@ -16,6 +16,6 @@ public static class ExecutableCheck
             return Encoding.UTF8.GetString(firstBytes) == "MZ";
         }
         var mode = File.GetUnixFileMode(filePath);
-        return (mode | UnixFileMode.UserExecute) != 0 || (mode | UnixFileMode.OtherExecute) != 0;
+        return (mode | UnixFileMode.UserExecute) != 0;
     }
 }
