@@ -53,7 +53,10 @@ class Program
             return;
         }
 
-        var paths = (Environment.GetEnvironmentVariables()["Path"] as string)?.Split(';') ?? [];
+        var envVars = Environment.GetEnvironmentVariables();
+        Console.WriteLine("Env vars" + string.Join(',', envVars.Keys));
+        var paths = (envVars["Path"] as string)?.Split(';') ?? [];
+        Console.WriteLine("Expanding Paths");
         foreach (var path in paths)
         {
             var actualPath = Environment.ExpandEnvironmentVariables(path);
