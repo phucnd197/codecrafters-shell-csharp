@@ -54,7 +54,11 @@ class Program
         }
 
         var envVars = Environment.GetEnvironmentVariables();
-        Console.WriteLine("Env vars" + string.Join(',', envVars.Keys));
+        Console.WriteLine("Env vars: ");
+        foreach (var key in envVars.Keys)
+        {
+            Console.WriteLine(key);
+        }
         var paths = (envVars["Path"] as string)?.Split(';') ?? [];
         Console.WriteLine("Expanding Paths");
         foreach (var path in paths)
