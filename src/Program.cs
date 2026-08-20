@@ -3,7 +3,12 @@ using System.Diagnostics;
 
 class Program
 {
-    private static readonly HashSet<string> CommandRegistry = ["echo", "type", "exit"];
+    private static readonly HashSet<string> CommandRegistry = [
+        "echo",
+        "type",
+        "exit",
+        "pwd",
+    ];
     static void Main()
     {
         while (true)
@@ -21,15 +26,6 @@ class Program
             var command = components[0].ToLower();
             if (!CommandRegistry.Contains(command))
             {
-                //if (GetExecutablePath(command, out var path))
-                //{
-                //    using var process = Process.Start(Path.GetFileNameWithoutExtension(path), components.Length > 1 ? components[1] : string.Empty);
-                //    process.WaitForExit();
-                //    continue;
-                //}
-
-                //Console.WriteLine($"{input}: command not found");
-                //continue;
                 HandleNonBuiltinCommand(input, components, command);
                 continue;
             }
@@ -41,6 +37,10 @@ class Program
             else if (command == "type")
             {
                 HandleType(components[1]);
+            }
+            else if (command == "pwd")
+            {
+                HandlePrintWorkingDirectory();
             }
             else if (command == "exit")
             {
@@ -74,7 +74,6 @@ class Program
             return;
         }
 
-
         if (GetExecutablePath(commandInQuestion, out var filePath))
         {
             Console.WriteLine($"{commandInQuestion} is {filePath}");
@@ -83,6 +82,13 @@ class Program
 
         Console.WriteLine($"{commandInQuestion}: not found");
     }
+
+
+    static void HandlePrintWorkingDirectory()
+    {
+        Console.WriteLine(Environment.CurrentDirectory);
+    }
+
 
     static bool GetExecutablePath(string executable, out string filePath)
     {
