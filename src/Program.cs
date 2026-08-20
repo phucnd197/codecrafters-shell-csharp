@@ -56,6 +56,7 @@ class Program
         var envVars = Environment.GetEnvironmentVariables();
         var pathKey = OperatingSystem.IsWindows() ? "Path" : "PATH";
         var paths = (envVars[pathKey] as string)?.Split(';') ?? [];
+        Console.WriteLine(envVars[pathKey] is null ? "NULL" : envVars[pathKey]!.ToString());
         foreach (var path in paths)
         {
             var actualPath = Environment.ExpandEnvironmentVariables(path);
