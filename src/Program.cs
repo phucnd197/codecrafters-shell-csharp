@@ -64,7 +64,7 @@ class Program
             {
                 continue;
             }
-            var files = Directory.GetFiles(actualPath, $"{commandInQuestion}.*", new EnumerationOptions { MaxRecursionDepth = 0 });
+            var files = Directory.GetFiles(actualPath, $"{commandInQuestion}", new EnumerationOptions { MaxRecursionDepth = 0 });
             Console.WriteLine("Files: " + string.Join(";", files));
             var filePath = files.FirstOrDefault(x => commandInQuestion == Path.GetFileNameWithoutExtension(x));
             if (filePath is null)
