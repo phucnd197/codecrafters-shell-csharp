@@ -73,7 +73,6 @@ class Program
 
             if (!ExecutableCheck.CheckIsExecutable(filePath))
             {
-                Console.WriteLine("Is not executable");
                 continue;
             }
             Console.WriteLine($"{commandInQuestion} is {filePath}");
