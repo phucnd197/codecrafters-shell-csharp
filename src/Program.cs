@@ -1,6 +1,6 @@
 class Program
 {
-    private static HashSet<string> Commands = ["echo", "type", "exit"];
+    private static readonly HashSet<string> CommandRegistry = ["echo", "type", "exit"];
     static void Main()
     {
         // TODO: Uncomment the code below to pass the first stage
@@ -14,9 +14,10 @@ class Program
                 Console.WriteLine("Please input some command");
                 continue;
             }
+
             var components = input.Split(' ', 2);
             var command = components[0].ToLower();
-            if (!Commands.Contains(command))
+            if (!CommandRegistry.Contains(command))
             {
                 Console.WriteLine($"{input}: command not found");
                 continue;
@@ -24,24 +25,33 @@ class Program
 
             if (command == "echo")
             {
-                Console.WriteLine(components[1]);
+                HandleEcho(components[1]);
             }
             else if (command == "type")
             {
-                var commandInQuestion = components[1];
-                if (Commands.Contains(commandInQuestion))
-                {
-                    Console.WriteLine($"{commandInQuestion} is a shell builtin");
-                }
-                else
-                {
-                    Console.WriteLine($"{commandInQuestion}: not found");
-                }
+                HandleType(components[1]);
             }
             else if (command == "exit")
             {
                 break;
             }
+        }
+    }
+
+    static void HandleEcho(string input)
+    {
+        Console.WriteLine(input);
+    }
+
+    static void HandleType(string commandInQuestion)
+    {
+        if (CommandRegistry.Contains(commandInQuestion))
+        {
+            Console.WriteLine($"{commandInQuestion} is a shell builtin");
+        }
+        else
+        {
+            Console.WriteLine($"{commandInQuestion}: not found");
         }
     }
 }
