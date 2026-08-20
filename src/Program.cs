@@ -8,7 +8,9 @@ class Program
         "type",
         "exit",
         "pwd",
+        "cd",
     ];
+    private static string CurrentWorkingDirectory = Environment.CurrentDirectory;
     static void Main()
     {
         while (true)
@@ -41,6 +43,10 @@ class Program
             else if (command == "pwd")
             {
                 HandlePrintWorkingDirectory();
+            }
+            else if (command == "cd")
+            {
+                HandleChangeDirectory(components[1]);
             }
             else if (command == "exit")
             {
@@ -86,7 +92,12 @@ class Program
 
     static void HandlePrintWorkingDirectory()
     {
-        Console.WriteLine(Environment.CurrentDirectory);
+        Console.WriteLine(CurrentWorkingDirectory);
+    }
+
+    static void HandleChangeDirectory(string path)
+    {
+        CurrentWorkingDirectory = path;
     }
 
 
