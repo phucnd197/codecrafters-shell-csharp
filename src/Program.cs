@@ -67,7 +67,7 @@ class Program
             var files = Directory.GetFiles(actualPath, $"{commandInQuestion}", new EnumerationOptions { MaxRecursionDepth = 0 });
             //Console.WriteLine("Files: " + string.Join(";", files.Select(x => Path.GetFileNameWithoutExtension(x))));
             var filePath = files.FirstOrDefault(x => commandInQuestion == Path.GetFileNameWithoutExtension(x));
-            Console.WriteLine(filePath);
+            Console.WriteLine("Found: " + filePath);
             if (filePath is null)
             {
                 continue;
@@ -75,6 +75,7 @@ class Program
 
             if (!ExecutableCheck.CheckIsExecutable(filePath))
             {
+                Console.WriteLine("Is not executable");
                 continue;
             }
             Console.WriteLine($"{commandInQuestion} is {filePath}");
