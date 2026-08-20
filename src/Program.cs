@@ -61,7 +61,7 @@ class Program
             {
                 continue;
             }
-            var filePath = Directory.GetFiles(actualPath, $"{commandInQuestion}.*", new EnumerationOptions { MaxRecursionDepth = 0 }).FirstOrDefault();
+            var filePath = Directory.GetFiles(actualPath, $"{commandInQuestion}", new EnumerationOptions { MaxRecursionDepth = 0 }).FirstOrDefault();
             if (filePath is null)
             {
                 continue;
