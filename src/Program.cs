@@ -136,10 +136,10 @@ class Program
         }
 
         CurrentWorkingDirectory = path;
-        if (isRoot && CurrentWorkingDirectory[^1] != Path.DirectorySeparatorChar)
-        {
-            CurrentWorkingDirectory += Path.DirectorySeparatorChar;
-        }
+        //if (isRoot && CurrentWorkingDirectory[^1] != Path.DirectorySeparatorChar)
+        //{
+        //    CurrentWorkingDirectory += Path.DirectorySeparatorChar;
+        //}
     }
 
     static void HandleDirectory()
