@@ -131,15 +131,12 @@ class Program
 
         if (!Directory.Exists(path))
         {
+            Console.WriteLine("Current folder: " + string.Join(", ", Directory.GetDirectories(CurrentWorkingDirectory)));
             Console.WriteLine($"{path}: No such file or directory");
             return;
         }
 
         CurrentWorkingDirectory = path;
-        //if (isRoot && CurrentWorkingDirectory[^1] != Path.DirectorySeparatorChar)
-        //{
-        //    CurrentWorkingDirectory += Path.DirectorySeparatorChar;
-        //}
     }
 
     static void HandleDirectory()
