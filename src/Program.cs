@@ -128,15 +128,18 @@ class Program
         {
             path = GetFullPath(currentWorkingDirectory, path);
         }
+
         if (OperatingSystem.IsWindows() && path[^1] == ':')
         {
             path += Path.DirectorySeparatorChar;
         }
+        else if (OperatingSystem.IsLinux() && path[0] != Path.DirectorySeparatorChar)
+        {
+            path = Path.DirectorySeparatorChar + path;
+        }
 
         if (!Directory.Exists(path))
         {
-            HandleDirectory(currentWorkingDirectory);
-            HandlePrintWorkingDirectory(currentWorkingDirectory);
             Console.WriteLine($"{path}: No such file or directory");
             return;
         }
