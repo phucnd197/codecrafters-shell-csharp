@@ -12,9 +12,9 @@ class Program
         "cd",
         "dir",
     ];
-    private static string CurrentWorkingDirectory = Environment.CurrentDirectory;
     static void Main()
     {
+        var currentWorkingDirectory = Environment.CurrentDirectory;
         while (true)
         {
             Console.Write("$ ");
@@ -52,15 +52,15 @@ class Program
             }
             else if (command == "pwd")
             {
-                HandlePrintWorkingDirectory();
+                HandlePrintWorkingDirectory(currentWorkingDirectory);
             }
             else if (command == "cd")
             {
-                HandleChangeDirectory(args);
+                HandleChangeDirectory(ref currentWorkingDirectory, args);
             }
             else if (command == "dir")
             {
-                HandleDirectory();
+                HandleDirectory(currentWorkingDirectory);
             }
             else if (command == "exit")
             {
@@ -110,12 +110,12 @@ class Program
     }
 
 
-    static void HandlePrintWorkingDirectory()
+    static void HandlePrintWorkingDirectory(string currentWorkingDirectory)
     {
-        Console.WriteLine(CurrentWorkingDirectory);
+        Console.WriteLine(currentWorkingDirectory);
     }
 
-    static void HandleChangeDirectory(string path)
+    static void HandleChangeDirectory(ref string currentWorkingDirectory, string path)
     {
         if (string.IsNullOrEmpty(path))
         {
@@ -126,28 +126,31 @@ class Program
         var isRoot = IsPathRooted(path);
         if (!isRoot)
         {
-            path = GetFullPath(CurrentWorkingDirectory, path);
+            path = GetFullPath(currentWorkingDirectory, path);
+        }
+        if (OperatingSystem.IsWindows() && path[^1] == ':')
+        {
+            path += Path.DirectorySeparatorChar;
         }
 
         if (!Directory.Exists(path))
         {
-            Console.WriteLine("Current folder: " + string.Join(", ", Directory.GetDirectories(CurrentWorkingDirectory)));
             Console.WriteLine($"{path}: No such file or directory");
             return;
         }
 
-        CurrentWorkingDirectory = path;
+        currentWorkingDirectory = path;
     }
 
-    static void HandleDirectory()
+    static void HandleDirectory(string currentWorkingDirectory)
     {
-        foreach (var directory in Directory.GetDirectories(CurrentWorkingDirectory, "*", new EnumerationOptions { MaxRecursionDepth = 0 }))
+        foreach (var directory in Directory.GetDirectories(currentWorkingDirectory, "*", new EnumerationOptions { MaxRecursionDepth = 0 }))
         {
             var lastSeparator = directory.LastIndexOf(Path.DirectorySeparatorChar);
             var name = lastSeparator != -1 ? directory.AsSpan()[(lastSeparator + 1)..].ToString() : directory;
             Console.WriteLine(name + Path.DirectorySeparatorChar);
         }
-        foreach (var file in Directory.GetFiles(CurrentWorkingDirectory, "*", new EnumerationOptions { MaxRecursionDepth = 0 }))
+        foreach (var file in Directory.GetFiles(currentWorkingDirectory, "*", new EnumerationOptions { MaxRecursionDepth = 0 }))
         {
             var lastSeparator = file.LastIndexOf(Path.DirectorySeparatorChar);
             var name = lastSeparator != -1 ? file.AsSpan()[(lastSeparator + 1)..] : file;
