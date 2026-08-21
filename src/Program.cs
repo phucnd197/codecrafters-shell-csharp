@@ -123,7 +123,8 @@ class Program
             return;
         }
 
-        if (!IsPathRooted(path))
+        var isRoot = IsPathRooted(path);
+        if (!isRoot)
         {
             path = GetFullPath(CurrentWorkingDirectory, path);
         }
@@ -135,7 +136,7 @@ class Program
         }
 
         CurrentWorkingDirectory = path;
-        if (CurrentWorkingDirectory[^1] != Path.DirectorySeparatorChar)
+        if (isRoot && CurrentWorkingDirectory[^1] != Path.DirectorySeparatorChar)
         {
             CurrentWorkingDirectory += Path.DirectorySeparatorChar;
         }
@@ -201,6 +202,11 @@ class Program
             {
                 dirComponents.RemoveAt(dirComponents.Count - 1);
             }
+        }
+        else if (curPath == "~")
+        {
+            dirComponents.Clear();
+            dirComponents.AddRange(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile).Split(Path.DirectorySeparatorChar));
         }
         else if (curPath != ".")
         {
