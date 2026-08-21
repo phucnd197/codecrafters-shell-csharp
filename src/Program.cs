@@ -135,6 +135,7 @@ class Program
 
         if (!Directory.Exists(path))
         {
+            HandleDirectory(currentWorkingDirectory);
             Console.WriteLine($"{path}: No such file or directory");
             return;
         }
